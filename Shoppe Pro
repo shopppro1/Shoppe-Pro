@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Loja de Ofertas</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* --- 1. CONFIGURAÇÕES GERAIS E CORES VIBRANTES --- */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #FF6B6B 0%, #556270 100%); /* Vermelho coral para Azul Aço */
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --price-color: #27ae60; /* Verde vibrante */
+            --btn-color: #FF4757;   /* Rosa/Vermelho vibrante */
+            --btn-hover: #e0404b;
+            --bg-body: #f4f7f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-color);
+        }
+
+        /* --- 2. CABEÇALHO (Perfil) --- */
+        header {
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%); /* Degradê Vibrante Suave */
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            background-color: #eee;
+        }
+
+        .shop-title {
+            margin-top: 15px;
+            font-size: 1.8rem;
+            color: #2d3436;
+            font-weight: 800;
+        }
+
+        .shop-desc {
+            margin-top: 5px;
+            color: #636e72;
+            font-size: 1rem;
+        }
+
+        /* --- 3. BARRA DE PESQUISA --- */
+        .search-container {
+            max-width: 600px;
+            margin: -25px auto 30px; /* Sobe um pouco para cima do header */
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 50px;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            box-shadow: 0 4px 20px rgba(255, 71, 87, 0.3);
+            transform: scale(1.02);
+        }
+
+        /* --- 4. GRID DE PRODUTOS --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Responsivo Automático */
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            border-radius: 15px;
+            object-fit: cover; /* Garante que a imagem preencha sem distorcer */
+            background-color: #eee;
+            margin-bottom: 15px;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #2d3436;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            color: var(--price-color);
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .buy-btn {
+            background-color: var(--btn-color);
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            width: 100%;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .buy-btn:hover {
+            background-color: var(--btn-hover);
+        }
+
+        /* --- 5. RODAPÉ --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="https://via.placeholder.com/150" alt="Logo da Loja" class="profile-img">
+        <h1 class="shop-title">Achadinhos Imperdíveis</h1>
+        <p class="shop-desc">Os melhores produtos testados e aprovados para você.</p>
+    </header>
+
+    <div class="search-container">
+        <input type="text" class="search-input" id="searchInput" placeholder="🔍 O que você procura hoje?" onkeyup="filterProducts()">
+    </div>
+
+    <div class="container">
+        <div class="product-grid" id="productList">
+            
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300" alt="Fone Bluetooth" class="product-img">
+                <div class="product-title">Fone Bluetooth Pro</div>
+                <div class="product-price">R$ 59,90</div>
+                <a href="#" class="buy-btn" target="_blank">
+                    <i class="fa-solid fa-cart-shopping"></i> Comprar Agora
+                </a>
+            </div>
+
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300" alt="Smartwatch" class="product-img">
+                <div class="product-title">Smartwatch Series 8</div>
+                <div class="product-price">R$ 129,90</div>
+                <a href="#" class="buy-btn" target="_blank">
+                    <i class="fa-solid fa-cart-shopping"></i> Comprar Agora
+                </a>
+            </div>
+
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300" alt="Garrafa Térmica" class="product-img">
+                <div class="product-title">Garrafa Térmica 1L</div>
+                <div class="product-price">R$ 45,00</div>
+                <a href="#" class="buy-btn" target="_blank">
+                    <i class="fa-solid fa-cart-shopping"></i> Comprar Agora
+                </a>
+            </div>
+
+             <div class="product-card">
+                <img src="https://via.placeholder.com/300" alt="Kit Gamer" class="product-img">
+                <div class="product-title">Kit Teclado + Mouse</div>
+                <div class="product-price">R$ 89,90</div>
+                <a href="#" class="buy-btn" target="_blank">
+                    <i class="fa-solid fa-cart-shopping"></i> Comprar Agora
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Achadinhos Imperdíveis - Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        function filterProducts() {
+            // Pega o valor digitado
+            let input = document.getElementById('searchInput');
+            let filter = input.value.toUpperCase();
+            
+            // Pega a lista de produtos
+            let container = document.getElementById('productList');
+            let cards = container.getElementsByClassName('product-card');
+
+            // Loop em todos os produtos para esconder os que não batem com a pesquisa
+            for (let i = 0; i < cards.length; i++) {
+                let title = cards[i].getElementsByClassName('product-title')[0];
+                let txtValue = title.textContent || title.innerText;
+                
+                if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                    cards[i].style.display = ""; // Mostra
+                } else {
+                    cards[i].style.display = "none"; // Esconde
+                }
+            }
+        }
+    </script>
+</body>
+</html>
